@@ -1,0 +1,102 @@
+[gd_scene load_steps=12 format=3 uid="uid://dlb8dvf1e2y1n"]
+
+[ext_resource type="Script" uid="uid://b7m14v1ay1pq7" path="res://Lab_2/paddle.gd" id="1_a3pnc"]
+[ext_resource type="Script" uid="uid://b3kwi651c5u4b" path="res://Lab_2/pong.tson.gd" id="1_mkce8"]
+[ext_resource type="Texture2D" uid="uid://bruy5pfutm6bo" path="res://Lab_2/Paddle.png" id="2_gwhd2"]
+[ext_resource type="Script" uid="uid://du7jqaxuyd0xy" path="res://Lab_2/ball.gd" id="3_qgd5q"]
+[ext_resource type="Texture2D" uid="uid://cc3w1ngb74eol" path="res://icon.svg" id="4_u0gx8"]
+[ext_resource type="Script" uid="uid://d8tvsscyse7k" path="res://Lab_2/net.gd" id="5_u0gx8"]
+[ext_resource type="Script" uid="uid://c5tj5l0ohxqoj" path="res://Lab_2/net_2.gd" id="7_nhref"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qgd5q"]
+size = Vector2(689, 142)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_auavc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0gx8"]
+size = Vector2(1180, 19.4279)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_auavc"]
+size = Vector2(48, 660)
+
+[node name="Pong_tson" type="Node2D"]
+script = ExtResource("1_mkce8")
+
+[node name="Paddle" type="CharacterBody2D" parent="."]
+position = Vector2(136, 326)
+rotation = 1.56812
+scale = Vector2(0.29524, -0.238551)
+script = ExtResource("1_a3pnc")
+metadata/_edit_group_ = true
+
+[node name="Graphic" type="Sprite2D" parent="Paddle"]
+texture = ExtResource("2_gwhd2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paddle"]
+position = Vector2(-2.5, 0)
+shape = SubResource("RectangleShape2D_qgd5q")
+
+[node name="Ball" type="CharacterBody2D" parent="."]
+position = Vector2(564, 303)
+scale = Vector2(0.551249, 0.557723)
+script = ExtResource("3_qgd5q")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball"]
+shape = SubResource("CircleShape2D_auavc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball"]
+texture = ExtResource("4_u0gx8")
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(585, 642)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+position = Vector2(25, -66)
+scale = Vector2(0.71329, 0.986239)
+shape = SubResource("RectangleShape2D_u0gx8")
+
+[node name="Wall2" type="StaticBody2D" parent="."]
+position = Vector2(587, -4)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall2"]
+position = Vector2(17, 58)
+scale = Vector2(0.712295, 1.06068)
+shape = SubResource("RectangleShape2D_u0gx8")
+
+[node name="Net" type="Area2D" parent="."]
+position = Vector2(13, -6)
+script = ExtResource("5_u0gx8")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Net"]
+position = Vector2(14, 320)
+shape = SubResource("RectangleShape2D_auavc")
+
+[node name="Net2" type="Area2D" parent="."]
+position = Vector2(1107, 0)
+script = ExtResource("7_nhref")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Net2"]
+position = Vector2(14, 320)
+shape = SubResource("RectangleShape2D_auavc")
+
+[node name="Paddle2" type="CharacterBody2D" parent="."]
+position = Vector2(993, 312)
+rotation = 1.56812
+scale = Vector2(0.29524, -0.238551)
+script = ExtResource("1_a3pnc")
+metadata/_edit_group_ = true
+
+[node name="Graphic" type="Sprite2D" parent="Paddle2"]
+texture = ExtResource("2_gwhd2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paddle2"]
+position = Vector2(-2.5, 0)
+shape = SubResource("RectangleShape2D_qgd5q")
+
+[connection signal="body_entered" from="Net" to="Net" method="_on_body_entered"]
+[connection signal="body_entered" from="Net2" to="Net2" method="_on_body_entered"]
